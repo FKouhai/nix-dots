@@ -55,6 +55,20 @@
         transparent = true;
         terminalColors = true;
       };
+      # WORKAROUND 2026-12-01: pkgs.hadolint 2.15.1 is currently broken on
+      # nixos-unstable. Its Haskell dep language-docker-16.0.0 requires
+      # time >=1.12.2 && <1.14, but GHC 9.12.4 ships time-1.14, so configure
+      # fails with [Cabal-8010]. frostvim's lint module unconditionally adds
+      # pkgs.hadolint to extraPackages. Force it out until upstream fixes the
+      # bound; keep revive + tflint so Go/Terraform linting still works.
+      # TODO: drop this once `nix build .#nixosConfigurations.kraken.pkgs.hadolint` succeeds again.
+      extraPackages = lib.mkForce (
+        with pkgs;
+        [
+          revive
+          tflint
+        ]
+      );
       keymaps = [
         {
           mode = "n";
@@ -119,6 +133,9 @@
       ];
 
       plugins = {
+        # hadolint binary is unavailable (see extraPackages workaround above),
+        # so disable the dockerfile linter entry that frostvim sets.
+        lint.lintersByFt.dockerfile = lib.mkForce [ ];
         lsp.servers.nixd.settings =
           let
             flake = ''(builtins.getFlake "${inputs.self}")'';
