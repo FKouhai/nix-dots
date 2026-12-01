@@ -66,7 +66,7 @@
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
-      "inode/directory" = "nemo.desktop";
+      "inode/directory" = "dev.noctalia.luciole.desktop";
       "x-scheme-handler/itunes" = "Cider.desktop";
       "x-scheme-handler/music" = "Cider.desktop";
       "x-scheme-handler/cider" = "Cider.desktop";

@@ -2,6 +2,7 @@
 {
   imports = [
     ./nemo
+    ./luciole
   ];
 
   options = {
@@ -13,7 +14,8 @@
       filemanagers.enable = lib.mkDefault true;
     }
     (lib.mkIf config.filemanagers.enable {
-      filemanagers.nemo.enable = lib.mkDefault true;
+      filemanagers.nemo.enable = lib.mkDefault false;
+      filemanagers.luciole.enable = lib.mkDefault true;
     })
   ];
 }

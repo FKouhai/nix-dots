@@ -4,6 +4,6 @@
     gaps_out = 10;
     border_size = 2;
     allow_tearing = true;
-    layout = "dwindle";
+    layout = "scrolling";
   };
 }

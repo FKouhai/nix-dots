@@ -6,6 +6,7 @@
       "https://cache.nixos.org/"
       "https://cache.numtide.com"
       "https://cache.lantian.pub/lantian"
+      "https://noctalia.cachix.org"
     ];
 
     extra-trusted-public-keys = [
@@ -13,6 +14,7 @@
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
       "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
     ];
   };
 
@@ -20,6 +22,7 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
+    luciole.url = "github:noctalia-dev/luciole/cachix";
     nixvim.url = "github:nix-community/nixvim";
     aphelion.url = "github:FKouhai/aphelion";
     frostvim.url = "github:FKouhai/frostvim";
