@@ -153,7 +153,11 @@ in
 
     programs.noctalia.settings = {
       theme = {
-        source = "wallpaper";
+        # Static kanoxo palettes (themes/kanoxo.nix) instead of
+        # wallpaper-generated Material colors, so the bar matches
+        # kitty/ghostty/nixvim (terminals.variant).
+        source = "custom";
+        custom_palette = "kanoxo-${config.terminals.variant}";
         mode = "dark";
       };
       hooks = {

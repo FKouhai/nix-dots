@@ -11,7 +11,7 @@
         background_opacity = lib.mkForce 0.7;
         reserve_space = true;
         capsule = true;
-        capsule_fill = "surface_variant";
+        capsule_fill = "surface_container";
         capsule_opacity = 1.0;
         capsule_padding = 6.0;
         radius = 16;
