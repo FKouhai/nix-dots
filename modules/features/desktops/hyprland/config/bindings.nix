@@ -24,7 +24,7 @@ in
   bind = [
     (mk "SUPER + RETURN" (exec "kitty"))
     (mk "SUPER + W" (exec "helium"))
-    (mk "SUPER + C" (exec "Cider"))
+    (mk "SUPER + C" (exec "cider-2"))
     (mk "SUPER + Q" "hl.dsp.window.close()")
     (mk "SUPER + M" "hl.dsp.exit()")
     (mk "SUPER + E" (exec "luciole"))

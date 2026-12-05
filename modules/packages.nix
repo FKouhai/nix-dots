@@ -7,6 +7,7 @@ with pkgs;
   antigravity-cli
   bandwhich
   bitwarden-desktop
+  cider-2
   ddcutil
   eva
   fd

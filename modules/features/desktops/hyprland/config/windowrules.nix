@@ -28,7 +28,7 @@
     }
     {
       opacity = 0.90;
-      match.class = "^(Cider)$";
+      match.class = "^(Cider|cider)$";
     }
     {
       opacity = 0.90;
