@@ -158,6 +158,35 @@ _: {
         i2c.enable = true;
       };
 
+      services.udev.extraRules =
+        let
+          aceHelper = pkgs.writeShellScript "sonos-ace-bt-helper" ''
+            LOG=/tmp/sonos-ace-bt.log
+            MAC=80:4A:F2:05:67:F3
+            BT=${pkgs.bluez}/bin/bluetoothctl
+            echo "$(date '+%F %T') event=$1" >> $LOG
+            if [ "$1" = add ]; then
+              $BT disconnect $MAC >> $LOG 2>&1 || true
+            else
+              (
+                sleep 8
+                $BT disconnect $MAC >> $LOG 2>&1 || true
+                sleep 3
+                for i in 1 2 3; do
+                  $BT connect $MAC >> $LOG 2>&1 || true
+                  sleep 6
+                  $BT info $MAC 2>/dev/null | grep -q "Connected: yes" && break
+                done
+                echo "$(date '+%F %T') done" >> $LOG
+              ) &
+            fi
+          '';
+        in
+        ''
+          ACTION=="add", SUBSYSTEM=="usb", ENV{PRODUCT}=="483/5730/*", RUN+="${aceHelper} add"
+          ACTION=="remove", SUBSYSTEM=="usb", ENV{PRODUCT}=="483/5730/*", RUN+="${aceHelper} remove"
+        '';
+
       xdg.portal = {
         extraPortals = [ pkgs.xdg-desktop-portal-termfilechooser ];
         config.common."org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
