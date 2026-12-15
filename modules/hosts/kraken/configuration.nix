@@ -187,11 +187,6 @@ _: {
           ACTION=="remove", SUBSYSTEM=="usb", ENV{PRODUCT}=="483/5730/*", RUN+="${aceHelper} remove"
         '';
 
-      xdg.portal = {
-        extraPortals = [ pkgs.xdg-desktop-portal-termfilechooser ];
-        config.common."org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
-      };
-
       programs = {
         zsh.enable = true;
         dconf.enable = true;

@@ -8,6 +8,7 @@
       inputs.self.nixosModules.krakenHardware
       inputs.self.nixosModules.udev
       inputs.self.nixosModules.greeter
+      inputs.self.nixosModules.filePicker
       inputs.self.nixosModules.gpu
       inputs.self.nixosModules.ollama
       inputs.self.nixosModules.prometheus
