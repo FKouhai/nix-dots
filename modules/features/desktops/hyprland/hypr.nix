@@ -62,6 +62,8 @@
       home.packages = [
         pkgs.hyprsunset
       ];
+
+      home.file.".config/hypr/icc/GS27QA.icm".source = ./assets/GS27QA.icm;
       dbus.packages = [
         # pkgs.gcr
         pkgs.gnome-settings-daemon
@@ -128,7 +130,7 @@
                   position = "0x0";
                   scale = 1;
                   cm = "srgb";
-                  icc = toString ./assets/GS27QA.icm;
+                  icc = "${config.home.homeDirectory}/.config/hypr/icc/GS27QA.icm";
                 }
                 {
                   output = secondaryMonitor.name;
@@ -136,7 +138,7 @@
                   position = "2560x0";
                   scale = 1;
                   cm = "srgb";
-                  icc = toString ./assets/GS27QA.icm;
+                  icc = "${config.home.homeDirectory}/.config/hypr/icc/GS27QA.icm";
                 }
               ];
 
