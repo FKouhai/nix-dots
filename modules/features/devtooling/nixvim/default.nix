@@ -70,6 +70,24 @@
 
         }
         {
+          mode = "n";
+          key = "<leader>lsp";
+          action = ":Git stash push<CR>";
+          options = {
+            desc = "Git stash push";
+            silent = true;
+          };
+        }
+        {
+          mode = "n";
+          key = "<leader>lsP";
+          action = ":Git stash pop<CR>";
+          options = {
+            desc = "Git stash pop";
+            silent = true;
+          };
+        }
+        {
           mode = "t";
           action = "<C-\\><C-n>:wincmd h<CR>";
           key = "<c-h>";
