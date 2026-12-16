@@ -41,11 +41,11 @@ nh clean all -v
 The config uses the **dendritic pattern** with [flake-parts](https://github.com/hercules-ci/flake-parts) and [import-tree](https://github.com/vic/import-tree).
 
 - `flake.nix` is a minimal wrapper; `import-tree` auto-discovers modules from three directories:
-  - `modules/hosts/` — per-host NixOS configs → `flake.nixosModules.*` / `flake.nixosConfigurations.*`
-  - `modules/services/` — reusable NixOS service modules → `flake.nixosModules.*`
-  - `modules/flake-parts/` — flake-level exports → `flake.homeManagerModules.*`
-- Host-specific data is exposed via typed NixOS options at `options.host.*`; HM modules access them via `osConfig.host.*`
-- Shared HM feature modules live in `modules/features/` and are imported explicitly by `modules/home.nix`
+  - `modules/hosts/` — shared base (`nixosModules.common`, `hostOptions`, `envPackages`, `nixConfig`, `fishConfig`), per-host configs (`nixosModules.franktory` / `nixosModules.kraken` + `*Hardware`) and system definitions (`nixosConfigurations.*`)
+  - `modules/services/` — reusable NixOS service modules (`gpu`, `greeter`, `filePicker`, `ollama`, `otel`, `prometheus`) → `flake.nixosModules.*`
+  - `modules/flake-parts/` — flake-level outputs: the `homeManagerModules.*` export walker and shared `udev` rules
+- Host-specific data is exposed via typed NixOS options at `options.host.*` (`greeter`, `gpuType`, `mainMonitor`, `secondaryMonitor`); only Hyprland reads them via `osConfig`, every other HM module is standalone-safe
+- Shared HM feature modules live in `modules/features/`, are imported explicitly by `modules/home.nix`, and are re-exported for other flakes via `flake.homeManagerModules.*` (each bundle under `default`, sub-features beside it)
 
 ## Structure
 
@@ -54,20 +54,29 @@ The config uses the **dendritic pattern** with [flake-parts](https://github.com/
 |--README.md
 |--flake.lock
 |--flake.nix
+|--assets
 |--modules
 |   |--features
 |   |   |--bars
-|   |   |   |--caelestia.nix
 |   |   |   |--default.nix
-|   |   |   |--hyprpanel.nix
 |   |   |   L__noctalia
 |   |   |       |--default.nix
 |   |   |       |--settings
 |   |   |       |   |--bar.nix
 |   |   |       |   L__default.nix
-|   |   |       L__themes.nix
+|   |   |       L__themes
+|   |   |           |--bat.nix
+|   |   |           |--cider.nix
+|   |   |           |--default.nix
+|   |   |           |--k9s.nix
+|   |   |           |--kanoxo.nix
+|   |   |           |--kitty.nix
+|   |   |           |--lazygit.nix
+|   |   |           L__tmux.nix
 |   |   |--desktops
 |   |   |   L__hyprland
+|   |   |       |--assets
+|   |   |       |   L__GS27QA.icm
 |   |   |       |--config
 |   |   |       |   |--animations.nix
 |   |   |       |   |--bindings.nix
@@ -77,22 +86,16 @@ The config uses the **dendritic pattern** with [flake-parts](https://github.com/
 |   |   |       |   |--gestures.nix
 |   |   |       |   L__windowrules.nix
 |   |   |       |--default.nix
-|   |   |       |--hypr.nix
-|   |   |       |--hyprlock.nix
-|   |   |       |--hyprpaper.nix
-|   |   |       L__wlogout.nix
+|   |   |       L__hypr.nix
 |   |   |--devtooling
 |   |   |   |--default.nix
 |   |   |   |--git
 |   |   |   |   L__default.nix
-|   |   |   |--gleam
-|   |   |   |   L__default.nix
 |   |   |   |--go
 |   |   |   |   L__default.nix
+|   |   |   |--herdr
+|   |   |   |   L__default.nix
 |   |   |   |--kubernetes
-|   |   |   |   |--default.nix
-|   |   |   |   L__skin.yml
-|   |   |   |--lua
 |   |   |   |   L__default.nix
 |   |   |   |--nixvim
 |   |   |   |   L__default.nix
@@ -100,13 +103,18 @@ The config uses the **dendritic pattern** with [flake-parts](https://github.com/
 |   |   |   |   L__default.nix
 |   |   |   L__tmux
 |   |   |       L__default.nix
-|   |   |--env-packages.nix
-|   |   |--fish-config.nix
-|   |   |--flameshot.nix
+|   |   |--filemanagers
+|   |   |   |--default.nix
+|   |   |   |--luciole
+|   |   |   |   L__default.nix
+|   |   |   L__nemo
+|   |   |       L__default.nix
+|   |   |--flameshot
+|   |   |   L__default.nix
 |   |   |--gtk
 |   |   |   L__default.nix
-|   |   |--host-options.nix
-|   |   |--nix-config.nix
+|   |   |--mpv
+|   |   |   L__default.nix
 |   |   |--shelltools
 |   |   |   |--atuin
 |   |   |   |   L__default.nix
@@ -119,6 +127,7 @@ The config uses the **dendritic pattern** with [flake-parts](https://github.com/
 |   |   |   |   L__default.nix
 |   |   |   |--fzf
 |   |   |   |   L__default.nix
+|   |   |   |--prompt.sh
 |   |   |   |--yazi
 |   |   |   |   L__default.nix
 |   |   |   |--zoxide
@@ -127,18 +136,25 @@ The config uses the **dendritic pattern** with [flake-parts](https://github.com/
 |   |   |       L__default.nix
 |   |   |--sidra
 |   |   |   L__default.nix
-|   |   |--stylix
-|   |   |   L__default.nix
-|   |   L__terminals
-|   |       |--default.nix
-|   |       |--ghostty
-|   |       |   L__default.nix
-|   |       L__kitty
-|   |           L__default.nix
+|   |   |--terminals
+|   |   |   |--default.nix
+|   |   |   |--ghostty
+|   |   |   |   L__default.nix
+|   |   |   |--kanoxo-palettes.nix
+|   |   |   L__kitty
+|   |   |       L__default.nix
+|   |   L__theme
+|   |       L__default.nix
 |   |--flake-parts
-|   |   L__homeManagerModules.nix
+|   |   |--homeManagerModules.nix
+|   |   L__udev.nix
 |   |--home.nix
 |   |--hosts
+|   |   |--common.nix
+|   |   |--env-packages.nix
+|   |   |--fish-config.nix
+|   |   |--host-options.nix
+|   |   |--nix-config.nix
 |   |   |--franktory
 |   |   |   |--configuration.nix
 |   |   |   |--default.nix
@@ -146,18 +162,15 @@ The config uses the **dendritic pattern** with [flake-parts](https://github.com/
 |   |   L__kraken
 |   |       |--configuration.nix
 |   |       |--default.nix
-|   |       |--hardware-configuration.nix
-|   |       |--logiops.nix
-|   |       L__udev.nix
+|   |       L__hardware-configuration.nix
 |   |--packages.nix
 |   L__services
-|       |--glance.nix
+|       |--file-picker.nix
 |       |--gpu.nix
 |       |--greeter.nix
 |       |--ollama.nix
 |       |--otel.nix
-|       |--prometheus.nix
-|       L__theme-data.nix
+|       L__prometheus.nix
 |--secrets
 |   |--gemini.age
 |   |--grafana.age
@@ -170,47 +183,46 @@ L__treefmt.toml
 
 ### Host options (`options.host.*`)
 
-Each host sets these in its `configuration.nix`. HM modules access them via `osConfig.host.*`.
+Each host sets these in its `configuration.nix`. Only Hyprland reads them via `osConfig.host.*` (with standalone fallbacks); every other HM module is standalone-safe.
 
 | Option | Type | Description |
 |--------|------|-------------|
-| `host.hostName` | `str` | Hostname |
-| `host.isDesktop` | `bool` | Whether the machine is a desktop |
-| `host.class` | `enum [laptop desktop]` | Form factor |
-| `host.bar` | `enum [noctalia caelestia hyprpanel]` | Desktop panel |
-| `host.greeter` | `enum [greetd sddm]` | Display manager / greeter (default: `greetd`) |
+| `host.greeter` | `enum [sddm greetd noctalia-greet]` | Display manager / greeter (default: `greetd`) |
 | `host.gpuType` | `enum [amd nvidia none]` | GPU vendor for driver + tool selection (default: `none`) |
-| `host.theme` | `enum [kanagawa-dragon kanagawa-wave kanagawa-aqua]` | System color theme (default: `kanagawa-dragon`) |
-| `host.themeData` | `attrs` (read-only) | Computed color data derived from `host.theme`; set by `nixosModules.themeData` |
-| `host.wallpaper` | `path` | Wallpaper path |
 | `host.mainMonitor` | `{ name, width, height, refresh }` | Primary monitor |
 | `host.secondaryMonitor` | `{ name, width, height, refresh }` | Secondary monitor |
 
+Shared host config (locale, PipeWire, fonts, base packages, user skeleton, nix settings) lives in `modules/hosts/common.nix`; host `configuration.nix` files hold only host-specific deltas.
+
 ### Reusable NixOS modules (`flake.nixosModules.*`)
 
-Generic service modules in `modules/services/` can be included in any host's `default.nix`:
+Shared host modules in `modules/hosts/` and generic service modules in `modules/services/` can be included in any host's `default.nix`:
 
 | Module | What it provides |
 |--------|-----------------|
-| `nixosModules.themeData` | Computes `host.themeData` from `host.theme`; required for all themed HM modules |
+| `nixosModules.common` | Timezone/locale, systemd-boot, PipeWire, blueman, fwupd, tailscale + openssh base, zsh/nh/hyprland, fonts, franky user skeleton |
+| `nixosModules.hostOptions` | The `options.host.*` definitions above |
+| `nixosModules.envPackages` | Non-nixpkgs system packages (zen-browser, helium, agenix, llm tools, wallpapers, noctalia) |
+| `nixosModules.nixConfig` | Substituters, trusted keys, GC, experimental features |
+| `nixosModules.fishConfig` | System fish + babelfish |
 | `nixosModules.gpu` | `hardware.amdgpu` + `lact` + `nvtopPackages.amd` when `gpuType = "amd"`; `hardware.nvidia` + `nvtopPackages.nvidia` when `gpuType = "nvidia"`; `hardware.graphics` always |
-| `nixosModules.greeter` | greetd/tuigreet when `greeter = "greetd"`; SDDM astronaut theme when `greeter = "sddm"` |
+| `nixosModules.greeter` | tuigreet when `greeter = "greetd"`; SDDM astronaut theme when `greeter = "sddm"`; noctalia-greeter when `greeter = "noctalia-greet"` |
+| `nixosModules.filePicker` | xdg-desktop-portal FileChooser order: luciole, termfilechooser, gtk |
 | `nixosModules.ollama` | Ollama service; selects `ollama-rocm` / `ollama-cuda` / `ollama` based on `gpuType` |
-| `nixosModules.glance` | Glance dashboard on port 8080 |
-| `nixosModules.otel` | OpenTelemetry collector (exports to `otelcollector.universe.home`) |
-| `nixosModules.prometheus` | Prometheus node exporter + Promtail (uses `host.hostName` as log label) |
+| `nixosModules.otel` | OpenTelemetry collector (exports to `otelcollector.fkouhailabs.net`) |
+| `nixosModules.prometheus` | Prometheus node exporter + Alloy (ships journals to Loki, uses `host.hostName` as log label) |
+| `nixosModules.udev` | ZSA/QMK/controller udev rules + plugdev group |
 
 ### Themes
 
-Set `host.theme` in a host's `configuration.nix` to switch the full color scheme. The `nixosModules.themeData` module must be included in the host's modules list.
+One variant rules everything: `theme.variant` in `modules/home.nix` (`wave`/`dragon`, default `wave`). The source of truth is `modules/features/terminals/kanoxo-palettes.nix`; every consumer derives from it:
 
-| Theme | Background | Style | Drives |
-|-------|-----------|-------|--------|
-| `kanagawa-dragon` | `#181616` | Dark warm grey | stylix base16, kitty (`kanagawa_dragon`), ghostty, GTK (`Kanagawa-B`), tmux (`kanagawa/dragon`) |
-| `kanagawa-wave` | `#1F1F28` | Dark blue-black | stylix base16, kitty (`kanagawa`), ghostty, GTK (`Kanagawa`), tmux (`kanagawa/wave`) |
-| `kanagawa-aqua` | `#12141c` | Dark teal-tinted (custom) | stylix base16 (inline), kitty (`kanagawa_dragon`), ghostty (custom aqua palette), GTK (`Kanagawa-B`), tmux (`kanagawa/dragon`) |
-
-All color data is stored as inline base16 attrsets in `modules/services/theme-data.nix` — no external YAML files needed. Bars (noctalia, hyprpanel) derive colors from the wallpaper via matugen and auto-adjust independently.
+| Consumer | How |
+|----------|-----|
+| kitty, ghostty, Sidra (`custom-theme.json`), mpv, kubecolor | Static themes generated from the palette at build time |
+| nixvim, Noctalia bar (`custom_palette`), Hyprland borders, Noctalia fallback seed | Read `theme.variant` at eval time |
+| bat, k9s, lazygit, vesktop (Discord), yazi, GTK 3/4 | Noctalia templates render the active kanoxo custom palette (see `programs.noctalia.settings.theme.templates` for the enabled `builtin_ids`/`community_ids`) |
+| opencode, herdr | Follow the terminal via their `System`/`terminal` themes — no config needed |
 
 ### Home Manager modules (`flake.homeManagerModules.*`)
 
@@ -218,20 +230,19 @@ All HM feature modules are exported for reuse by other flakes. Add them to `home
 
 | Module | What it provides |
 |--------|-----------------|
-| `homeManagerModules.bars` | All bars bundle (selects active bar via `osConfig.host.bar`) |
-| `homeManagerModules.barNoctalia` | Noctalia shell bar; auto-generates Vesktop + Cider themes from wallpaper colors on change |
-| `homeManagerModules.barCaelestia` | Caelestia shell bar |
-| `homeManagerModules.barHyprpanel` | Hyprpanel bar |
-| `homeManagerModules.desktops` | Hyprland + hyprlock + hyprpaper + wlogout |
-| `homeManagerModules.devtooling` | git, rust, go, lua, gleam, kubernetes, tmux, nixvim |
-| `homeManagerModules.shelltools` | fish, zsh, fzf, bat, direnv, atuin, yazi, zoxide |
-| `homeManagerModules.prompt` | Starship prompt |
-| `homeManagerModules.terminals` | kitty + ghostty |
-| `homeManagerModules.stylix` | Kanagawa Dragon base16 theming |
-| `homeManagerModules.gtk` | GTK theme config |
-| `homeManagerModules.flameshot` | Screenshot tool |
+| `homeManagerModules.bars` / `.bars.noctalia` | Noctalia shell bar + theme generators (bat, k9s, lazygit, tmux, kitty-disable, kanoxo palettes) |
+| `homeManagerModules.desktops` / `.desktops.hyprland` | Hyprland (Lua config); monitors from `osConfig.host` with standalone fallbacks |
+| `homeManagerModules.devtooling` | git, go, herdr, kubernetes (+kubecolor), nixvim (kanoxo), rust, tmux |
+| `homeManagerModules.shelltools` | atuin, bat, direnv, fish, fzf, yazi, zoxide, zsh (`ff` alias = microfetch) |
+| `homeManagerModules.filemanagers` | luciole (default browser + portal picker), nemo |
+| `homeManagerModules.terminals` | kitty + ghostty (static kanoxo themes) |
+| `homeManagerModules.theme` | The `theme.variant` option |
+| `homeManagerModules.sidra` | Sidra Apple Music client + kanoxo `custom-theme.json` |
+| `homeManagerModules.mpv` | mpv with kanoxo colors |
+| `homeManagerModules.gtk` | GTK base (adw-gtk3-dark), Kanagawa icons, dark scheme, Hack font (colors via Noctalia templates) |
+| `homeManagerModules.flameshot` | Screenshot tool (SUPER+S → `flameshot gui`) |
 
-> **Note:** Bar modules require `host-options.nix` as a NixOS module and home-manager used as a NixOS module (not standalone), since they reference `osConfig.host.*`.
+> **Note:** only `desktops.hyprland` reads `osConfig.host.*` (monitors); every other module evaluates standalone. When used as a NixOS module, `osConfig` is always available.
 
 > **Note:** `nix flake show` displays `homeManagerModules: unknown` — this is expected; `homeManagerModules` is not a standard flake output type that nix knows how to introspect. The modules are accessible and functional. Verify with: `nix eval .#homeManagerModules --apply builtins.attrNames`
 
@@ -242,25 +253,29 @@ Every feature module follows this structure:
 ```nix
 { lib, config, ... }: {
   options.MODULE.enable = lib.mkEnableOption "...";
-  config = lib.mkIf config.MODULE.enable { ... };
+  config = lib.mkMerge [
+    { MODULE.enable = lib.mkDefault true; }
+    (lib.mkIf config.MODULE.enable { ... })
+  ];
 }
 ```
 
-Parent modules import sub-modules and enable them by default when the parent is enabled.
+Parent modules import sub-modules and enable them by default when the parent is enabled. Use `lib.mkMerge` (not `//`) for the conditional so self-references evaluate lazily.
 
 ### Flake-provided packages
 
-Non-nixpkgs packages injected via `modules/features/env-packages.nix`:
+Non-nixpkgs packages injected via `modules/hosts/env-packages.nix` (all resolved for `pkgs.stdenv.hostPlatform.system`):
 
 | Input | Package |
 |-------|---------|
 | `zen-browser` | Browser |
-| `helium` | helium2nix custom tool |
+| `helium` | Helium browser |
 | `agenix` | Secret management CLI |
-| `opencode` | AI coding assistant |
-| `wallpapers` | Kanagawa wallpaper collection |
-| `caelestia-shell` / `noctalia` | Desktop panel (selected by `host.bar`) |
+| `llm` | `opencode2` AI coding assistant, `herdr` |
+| `wallpapers` | Wallpaper collection |
 | `trigo` | File tree CLI (`trigo`) |
+| `aphelion` | TUI for basic ops on NixOS microVMs connected to a hypervisor |
+| `noctalia` | Noctalia shell (nixpkgs) |
 
 ### Secrets
 
