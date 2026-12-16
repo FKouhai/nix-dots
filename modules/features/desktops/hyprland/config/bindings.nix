@@ -61,7 +61,7 @@ in
     (mk "SUPER + SHIFT + B" (exec "noctalia msg panel-open control-center bluetooth"))
     (mk "SUPER + P" (exec "noctalia msg panel-open clipboard"))
     (mk "SUPER + F" (exec "noctalia msg panel-toggle launcher"))
-    (mk "SUPER + S" (exec "noctalia msg screenshot-region"))
+    (mk "SUPER + S" (exec "flameshot gui"))
     (mk "SUPER + SHIFT + R" (exec "noctalia msg panel-toggle session"))
     (mk "SUPER + X" (exec "noctalia msg settings-toggle"))
     (mk "SUPER + SHIFT + S" (exec "obs"))
