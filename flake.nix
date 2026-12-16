@@ -7,6 +7,7 @@
       "https://cache.numtide.com"
       "https://cache.lantian.pub/lantian"
       "https://noctalia.cachix.org"
+      "https://nix.wimpys.world"
     ];
 
     extra-trusted-public-keys = [
@@ -15,6 +16,7 @@
       "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
       "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+      "nix.wimpys.world-1:fphFHD2f+iEG5G81lFRgU84MB6N9ScHGFvB6D64tLmo="
     ];
   };
 
@@ -42,14 +44,12 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    stylix = {
-      url = "github:danth/stylix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     zen-browser.url = "github:0xc000022070/zen-browser-flake";
     wallpapers = {
       url = "github:FKouhai/Kanagawa-wallpapers";
     };
+
+    sidra.url = "github:wimpysworld/sidra/latest";
   };
 
   outputs =
