@@ -109,8 +109,6 @@ The config uses the **dendritic pattern** with [flake-parts](https://github.com/
 |   |   |   |   L__default.nix
 |   |   |   L__nemo
 |   |   |       L__default.nix
-|   |   |--flameshot
-|   |   |   L__default.nix
 |   |   |--gtk
 |   |   |   L__default.nix
 |   |   |--mpv
@@ -240,7 +238,6 @@ All HM feature modules are exported for reuse by other flakes. Add them to `home
 | `homeManagerModules.sidra` | Sidra Apple Music client + kanoxo `custom-theme.json` |
 | `homeManagerModules.mpv` | mpv with kanoxo colors |
 | `homeManagerModules.gtk` | GTK base (adw-gtk3-dark), Kanagawa icons, dark scheme, Hack font (colors via Noctalia templates) |
-| `homeManagerModules.flameshot` | Screenshot tool (SUPER+S → `flameshot gui`) |
 
 > **Note:** only `desktops.hyprland` reads `osConfig.host.*` (monitors); every other module evaluates standalone. When used as a NixOS module, `osConfig` is always available.
 

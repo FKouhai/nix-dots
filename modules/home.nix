@@ -17,7 +17,6 @@
     ./features/theme
     ./features/sidra
     ./features/mpv
-    ./features/flameshot
     inputs.nixvim.homeModules.nixvim
   ];
   fonts.fontconfig.enable = true;
