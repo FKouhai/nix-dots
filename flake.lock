@@ -276,11 +276,11 @@
         "pre-commit-hooks": "pre-commit-hooks"
       },
       "locked": {
-        "lastModified": 1797356115,
-        "narHash": "sha256-kVEhbnDGFjXap4mY91CO5jcJFCgX1iqJ1HXo2D02NR8=",
+        "lastModified": 1797452851,
+        "narHash": "sha256-0G5sWXG8bmA158NlIXCthpnCyR2CrqYs9Uz2ESsLDww=",
         "owner": "FKouhai",
         "repo": "frostvim",
-        "rev": "67725edabc0b901819784fe802ff26faf9522d1b",
+        "rev": "fb6f80bb01229593f03c2543488f2d983571d41b",
         "type": "github"
       },
       "original": {

@@ -18,17 +18,13 @@
         inputs.frostvim.nixvimModules.base
         inputs.frostvim.nixvimModules.blink
         inputs.frostvim.nixvimModules.clipboard-image
-        inputs.frostvim.nixvimModules.dashboard
         inputs.frostvim.nixvimModules.git
         inputs.frostvim.nixvimModules.go
-        inputs.frostvim.nixvimModules.images
         inputs.frostvim.nixvimModules.lint
         inputs.frostvim.nixvimModules.lsp
         inputs.frostvim.nixvimModules.lualine
-        inputs.frostvim.nixvimModules.luasnip
         inputs.frostvim.nixvimModules.markdown-preview
         inputs.frostvim.nixvimModules.mini
-        inputs.frostvim.nixvimModules.noice
         inputs.frostvim.nixvimModules.oil
         inputs.frostvim.nixvimModules.presence
         inputs.frostvim.nixvimModules.quicker
@@ -39,6 +35,7 @@
         inputs.frostvim.nixvimModules.web-devicons
         inputs.frostvim.nixvimModules.which-key
         inputs.frostvim.nixvimModules.kanoxo
+        inputs.frostvim.nixvimModules.lzn
       ];
 
       kanoxo = {
