@@ -104,8 +104,6 @@ The config uses the **dendritic pattern** with [flake-parts](https://github.com/
 |   |   |--fish-config.nix
 |   |   |--flameshot.nix
 |   |   |--gtk
-|   |   |   |--conf
-|   |   |   |   L__default.nix
 |   |   |   L__default.nix
 |   |   |--host-options.nix
 |   |   |--nix-config.nix
@@ -117,8 +115,6 @@ The config uses the **dendritic pattern** with [flake-parts](https://github.com/
 |   |   |   |--default.nix
 |   |   |   |--direnv
 |   |   |   |   L__default.nix
-|   |   |   |--eza
-|   |   |   |   L__default.nix
 |   |   |   |--fish
 |   |   |   |   L__default.nix
 |   |   |   |--fzf
@@ -129,12 +125,16 @@ The config uses the **dendritic pattern** with [flake-parts](https://github.com/
 |   |   |   |   L__default.nix
 |   |   |   L__zsh
 |   |   |       L__default.nix
+|   |   |--sidra
+|   |   |   L__default.nix
 |   |   |--stylix
 |   |   |   L__default.nix
 |   |   L__terminals
 |   |       |--default.nix
-|   |       |--ghostty.nix
-|   |       L__kitty.nix
+|   |       |--ghostty
+|   |       |   L__default.nix
+|   |       L__kitty
+|   |           L__default.nix
 |   |--flake-parts
 |   |   L__homeManagerModules.nix
 |   |--home.nix
@@ -224,7 +224,7 @@ All HM feature modules are exported for reuse by other flakes. Add them to `home
 | `homeManagerModules.barHyprpanel` | Hyprpanel bar |
 | `homeManagerModules.desktops` | Hyprland + hyprlock + hyprpaper + wlogout |
 | `homeManagerModules.devtooling` | git, rust, go, lua, gleam, kubernetes, tmux, nixvim |
-| `homeManagerModules.shelltools` | fish, zsh, fzf, eza, bat, direnv, atuin, yazi, zoxide |
+| `homeManagerModules.shelltools` | fish, zsh, fzf, bat, direnv, atuin, yazi, zoxide |
 | `homeManagerModules.prompt` | Starship prompt |
 | `homeManagerModules.terminals` | kitty + ghostty |
 | `homeManagerModules.stylix` | Kanagawa Dragon base16 theming |
