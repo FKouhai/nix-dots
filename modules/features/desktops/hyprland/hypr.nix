@@ -90,7 +90,20 @@
 
         settings =
           let
-            c = config.lib.stylix.colors;
+            # Kanoxo base16 slots (mirrors the scheme previously generated
+            # by stylix from kanoxo-palettes.nix + theme.variant).
+            c =
+              let
+                p = (import ../../terminals/kanoxo-palettes.nix).palettes.${config.theme.variant};
+                strip = color: lib.removePrefix "#" color;
+              in
+              {
+                base00 = strip p.bg;
+                base03 = strip p.fg_dark;
+                base05 = strip p.fg;
+                base0C = strip p.teal;
+                base0D = strip p.blue;
+              };
             rgb = color: "rgb(${color})";
             rgba = color: alpha: "rgba(${color}${alpha})";
           in

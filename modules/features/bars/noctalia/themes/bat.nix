@@ -156,7 +156,6 @@ in
       ${pkgs.bat}/bin/bat cache --build 2>/dev/null || true
     '';
 
-    stylix.targets.bat.enable = lib.mkForce false;
     programs.bat.config.theme = "noctalia";
   };
 }

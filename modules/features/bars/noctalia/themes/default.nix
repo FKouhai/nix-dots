@@ -2,7 +2,6 @@
   lib,
   pkgs,
   config,
-  osConfig,
   ...
 }:
 let
@@ -50,25 +49,30 @@ let
     t15 = "#${t.base07}";
   };
 
+  # Fallback seed follows theme.variant via the canonical kanoxo palettes,
+  # like every other consumer (kitty/ghostty/stylix/sidra/hyprland).
+  kanoxo = import ../../../terminals/kanoxo-palettes.nix;
+  kanoxoPalette = kanoxo.palettes.${config.theme.variant};
+  stripHash = c: lib.removePrefix "#" c;
+
   defaultNoctaliaColors = pkgs.writeText "noctalia-colors-default.json" (
     builtins.toJSON (mkColors {
-      scheme = "Kanagawa Dragon";
-      base00 = "181616";
-      base01 = "1f1c1c";
-      base02 = "282727";
-      base03 = "625e5a";
-      base04 = "a6a69c";
-      base05 = "c5c9c5";
-      base06 = "c8c093";
-      base07 = "dcd7ba";
-      base08 = "c4746e";
-      base09 = "b6927b";
-      base0A = "c4b28a";
-      base0B = "8a9a7b";
-      base0C = "8ea4a2";
-      base0D = "8ba4b0";
-      base0E = "a292a3";
-      base0F = "c4b28a";
+      base00 = stripHash kanoxoPalette.bg;
+      base01 = stripHash kanoxoPalette.bg_float;
+      base02 = stripHash kanoxoPalette.bg_sel;
+      base03 = stripHash kanoxoPalette.fg_dark;
+      base04 = stripHash kanoxoPalette.fg_dim;
+      base05 = stripHash kanoxoPalette.fg;
+      base06 = stripHash kanoxoPalette.white;
+      base07 = stripHash kanoxoPalette.white;
+      base08 = stripHash kanoxoPalette.red;
+      base09 = stripHash kanoxoPalette.orange;
+      base0A = stripHash kanoxoPalette.yellow;
+      base0B = stripHash kanoxoPalette.green;
+      base0C = stripHash kanoxoPalette.teal;
+      base0D = stripHash kanoxoPalette.blue;
+      base0E = stripHash kanoxoPalette.purple;
+      base0F = stripHash kanoxoPalette.pink;
     })
   );
 
@@ -155,9 +159,9 @@ in
       theme = {
         # Static kanoxo palettes (themes/kanoxo.nix) instead of
         # wallpaper-generated Material colors, so the bar matches
-        # kitty/ghostty/nixvim (terminals.variant).
+        # kitty/ghostty/nixvim (theme.variant).
         source = "custom";
-        custom_palette = "kanoxo-${config.terminals.variant}";
+        custom_palette = "kanoxo-${config.theme.variant}";
         mode = "dark";
       };
       hooks = {

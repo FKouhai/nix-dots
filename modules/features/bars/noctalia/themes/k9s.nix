@@ -138,7 +138,6 @@ in
       ${generator}/bin/generate-k9s-theme || true
     '';
 
-    stylix.targets.k9s.enable = lib.mkForce false;
     programs.k9s.settings.k9s.ui.skin = lib.mkForce "noctalia";
   };
 }

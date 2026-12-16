@@ -4,8 +4,8 @@
   ...
 }:
 let
-  kanoxo = import ./kanoxo-palettes.nix;
-  variant = config.terminals.variant;
+  kanoxo = import ../kanoxo-palettes.nix;
+  variant = config.theme.variant;
 
   mkKittyTheme = p: ''
     background            ${p.bg}
@@ -30,7 +30,7 @@ in
   };
   config = lib.mkIf config.kitty.enable {
     # Kitty uses static kanoxo themes now; disable the Noctalia wallpaper-driven
-    # generator (same pattern as stylix target overrides in bars/noctalia/themes).
+    # generator (same pattern as the overrides in bars/noctalia/themes).
     bars.noctalia.themes.kitty.enable = lib.mkForce false;
 
     xdg.configFile = {

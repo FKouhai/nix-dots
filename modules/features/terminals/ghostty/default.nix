@@ -4,8 +4,8 @@
   ...
 }:
 let
-  kanoxo = import ./kanoxo-palettes.nix;
-  variant = config.terminals.variant;
+  kanoxo = import ../kanoxo-palettes.nix;
+  variant = config.theme.variant;
 
   mkGhosttyTheme = p: ''
     background = ${p.bg}

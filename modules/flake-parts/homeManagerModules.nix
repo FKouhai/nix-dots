@@ -19,7 +19,7 @@ let
     in
     lib.mapAttrs (name: _: import (parentDir + "/${name}")) subFeatureDirs;
 
-  mkFeature = name: (import (featuresDir + "/${name}")) // (getSubFeatures name);
+  mkFeature = name: (getSubFeatures name) // { default = import (featuresDir + "/${name}"); };
 in
 {
   flake.homeManagerModules = lib.mapAttrs (name: _: mkFeature name) topFeatures;

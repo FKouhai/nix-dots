@@ -14,9 +14,10 @@
     ./features/devtooling
     ./features/gtk
     ./features/terminals
-    ./features/stylix
+    ./features/theme
+    ./features/sidra
+    ./features/mpv
     ./features/flameshot
-    inputs.stylix.homeModules.stylix
     inputs.nixvim.homeModules.nixvim
   ];
   fonts.fontconfig.enable = true;
@@ -100,9 +101,7 @@
     QT_QPA_PLATFORMTHEME=xdgdesktopportal
   '';
 
-  gtk-conf.enable = true;
-
-  terminals.variant = "wave";
+  theme.variant = "wave";
 
   programs = {
     home-manager.enable = true;
