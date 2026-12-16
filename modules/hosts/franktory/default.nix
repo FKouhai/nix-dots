@@ -4,15 +4,16 @@
     system = "x86_64-linux";
     specialArgs = { inherit inputs; };
     modules = [
+      inputs.self.nixosModules.common
       inputs.self.nixosModules.franktory
       inputs.self.nixosModules.franktoryHardware
       inputs.self.nixosModules.udev
       inputs.self.nixosModules.greeter
       inputs.self.nixosModules.filePicker
-      "${inputs.self}/modules/features/host-options.nix"
-      "${inputs.self}/modules/features/env-packages.nix"
-      "${inputs.self}/modules/features/nix-config.nix"
-      "${inputs.self}/modules/features/fish-config.nix"
+      inputs.self.nixosModules.hostOptions
+      inputs.self.nixosModules.envPackages
+      inputs.self.nixosModules.nixConfig
+      inputs.self.nixosModules.fishConfig
       inputs.home-manager.nixosModules.home-manager
       {
         home-manager = {

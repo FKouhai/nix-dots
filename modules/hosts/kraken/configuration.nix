@@ -6,10 +6,8 @@ _: {
       ...
     }:
     {
-      nixpkgs.config.allowUnfree = true;
       nixpkgs.overlays = [
         inputs.nix-cachyos-kernel.overlays.pinned
-        inputs.kanoxo.overlays.default
       ];
 
       host = {
@@ -30,12 +28,8 @@ _: {
       };
 
       boot = {
-        loader = {
-          systemd-boot.enable = true;
-          efi.canTouchEfiVariables = true;
-        };
-        plymouth.enable = true;
         kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
+        plymouth.enable = true;
         extraModulePackages =
           let
             cachyKernel = pkgs.cachyosKernels.linuxPackages-cachyos-latest.kernel;
@@ -90,7 +84,6 @@ _: {
         ];
         useDHCP = false;
         hostName = "kraken";
-        search = [ "universe.home" ];
         nameservers = [
           "192.168.0.2"
           "192.168.0.1"
@@ -105,48 +98,19 @@ _: {
           address = "192.168.0.1";
           interface = "enp10s0";
         };
-        networkmanager = {
-          enable = false;
-          plugins = with pkgs; [ networkmanager-openvpn ];
-        };
+        networkmanager.enable = false;
       };
-
-      time.timeZone = "Europe/Madrid";
-      i18n.defaultLocale = "en_US.UTF-8";
 
       services = {
         journald.settings.Journal.SystemMaxUse = "50M";
         pulseaudio.enable = false;
         gvfs.enable = true;
         openssh = {
-          enable = true;
           ports = [ 22 ];
-          settings = {
-            PasswordAuthentication = true;
-            UseDns = false;
-            X11Forwarding = false;
-          };
+          settings.X11Forwarding = false;
         };
-        tailscale = {
-          enable = true;
-          useRoutingFeatures = "client";
-        };
+        tailscale.useRoutingFeatures = "client";
         rpcbind.enable = true;
-        xserver = {
-          enable = false;
-          xkb = {
-            layout = "us";
-            variant = "";
-          };
-        };
-        blueman.enable = true;
-        pipewire = {
-          enable = true;
-          alsa.enable = true;
-          alsa.support32Bit = true;
-          pulse.enable = true;
-          wireplumber.enable = true;
-        };
       };
 
       virtualisation = {
@@ -188,64 +152,28 @@ _: {
         '';
 
       programs = {
-        zsh.enable = true;
         dconf.enable = true;
-        nh.enable = true;
         steam.enable = true;
-        hyprland.enable = true;
-        hyprland.xwayland.enable = true;
       };
 
-      security = {
-        rtkit.enable = true;
-        pam.services.gdm.enableGnomeKeyring = true;
-      };
+      security.pam.services.gdm.enableGnomeKeyring = true;
 
-      fonts = {
-        packages = with pkgs; [
-          nerd-fonts.hack
-          noto-fonts-cjk-sans
+      users.users.franky = {
+        extraGroups = [
+          "qemu-libvirtd"
+          "libvirtd"
+          "dialout"
+          "audio"
+          "disk"
+          "docker"
+          "i2c"
+          "video"
         ];
-        fontconfig.defaultFonts = {
-          sansSerif = [
-            "DejaVu Sans"
-            "Noto Sans CJK JP"
-          ];
-          serif = [
-            "DejaVu Serif"
-            "Noto Serif CJK JP"
-          ];
-          monospace = [
-            "DejaVu Sans Mono"
-            "Noto Sans Mono CJK JP"
-          ];
-        };
-      };
-
-      users = {
-        defaultUserShell = pkgs.fish;
-        users.franky = {
-          isNormalUser = true;
-          description = "franky";
-          extraGroups = [
-            "networkmanager"
-            "qemu-libvirtd"
-            "libvirtd"
-            "dialout"
-            "audio"
-            "disk"
-            "wheel"
-            "docker"
-            "plugdev"
-            "i2c"
-            "video"
-          ];
-          packages = with pkgs; [
-            openssl
-            nfs-utils
-            wireguard-tools
-          ];
-        };
+        packages = with pkgs; [
+          openssl
+          nfs-utils
+          wireguard-tools
+        ];
       };
 
       system.stateVersion = "24.11";

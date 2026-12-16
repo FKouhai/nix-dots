@@ -1,5 +1,7 @@
-{ lib, ... }:
-{
+_: {
+  flake.nixosModules.hostOptions =
+    { lib, ... }:
+    {
   options.host = {
     greeter = lib.mkOption {
       type = lib.types.enum [
@@ -40,6 +42,7 @@
         };
       };
       description = "Secondary monitor configuration.";
+      };
     };
   };
 }

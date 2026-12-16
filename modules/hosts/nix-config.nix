@@ -1,5 +1,6 @@
 _: {
-  nix = {
+  flake.nixosModules.nixConfig = _: {
+    nix = {
     settings = {
       substituters = [
         "https://nix-community.cachix.org/"
@@ -7,6 +8,7 @@ _: {
         "https://cache.numtide.com"
         "https://cache.lantian.pub/lantian"
         "https://noctalia.cachix.org"
+        "https://nix.wimpys.world"
       ];
 
       trusted-public-keys = [
@@ -15,6 +17,7 @@ _: {
         "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
         "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
         "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+        "nix.wimpys.world-1:fphFHD2f+iEG5G81lFRgU84MB6N9ScHGFvB6D64tLmo="
       ];
 
       experimental-features = [
@@ -38,5 +41,6 @@ _: {
       options = "--delete-older-than 3d";
     };
 
+  };
   };
 }
