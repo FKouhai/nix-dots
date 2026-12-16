@@ -8,7 +8,6 @@
     ./atuin
     ./bat
     ./direnv
-    ./fastfetch
     ./fish
     ./fzf
     ./zoxide
@@ -30,7 +29,6 @@
         executable = true;
       };
       atuin.enable = lib.mkDefault true;
-      fastfetch.enable = lib.mkDefault true;
       bat.enable = lib.mkDefault true;
       direnv.enable = lib.mkDefault true;
       fzf.enable = lib.mkDefault true;

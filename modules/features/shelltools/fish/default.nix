@@ -24,20 +24,13 @@
         abbr -a !! --position anywhere --function last_history_item
       '';
 
-      shellAliases = {
-        ll = "ls -lh --color=auto -F";
-        cat = "bat";
-        ff = "fastfetch";
-        ns = "nix-search-tv print | fzf --preview 'nix-search-tv preview {}' --scheme history";
-        hms = "home-manager switch";
-        k = "kubectl";
-        fzfcheckout = "git branch | fzf | xargs git checkout";
-        rebuild = "nh os switch ~/.config/home-manager";
-        upgrade = "nh os switch ~/.config/home-manager --update";
-        cleanup = "nh clean all -v";
-        seshc = "sesh connect $(sesh list -i | gum filter --limit 1 --placeholder 'Pick a sesh' --prompt='⚡')";
-        oc = "opencode";
-      };
+      shellAliases =
+        (import ../aliases.nix)
+        // {
+          # Fish-native command substitution; the zsh-style $(...) form
+          # does not work in fish.
+          seshc = "sesh connect (sesh list -i | gum filter --limit 1 --placeholder 'Pick a sesh' --prompt='⚡')";
+        };
 
       # Thin wrapper around the shared kanoxo prompt (../prompt.sh).
       # The script emits zsh-safe output, so strip the %{...%} markers

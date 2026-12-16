@@ -41,17 +41,7 @@
         }
       ];
 
-      shellAliases = {
-        ll = "ls -lh --color=auto -F";
-        cat = "bat";
-        ns = "nix-search-tv print | fzf --preview 'nix-search-tv preview {}' --scheme history";
-        hms = "home-manager switch";
-        k = "kubectl";
-        fzfcheckout = "git branch | fzf | xargs git checkout";
-        rebuild = "sudo nixos-rebuild switch --flake ~/.config/home-manager";
-        upgrade = "nix flake update --flake ~/.config/home-manager && sudo nixos-rebuild switch --flake ~/.config/home-manager --upgrade";
-        cleanup = "sudo nix profile wipe-history --profile /nix/var/nix/profiles/system --older-than 2d  && sudo nix-collect-garbage --delete-older-than 2d";
-      };
+      shellAliases = import ../aliases.nix;
       history = {
         expireDuplicatesFirst = true;
         ignoreSpace = true;
