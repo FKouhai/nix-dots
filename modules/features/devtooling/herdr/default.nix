@@ -12,7 +12,7 @@
   config = lib.mkIf config.herdr.enable {
     programs.herdr = {
       enable = true;
-      package = inputs.llm.packages.x86_64-linux.herdr;
+      package = inputs.llm.packages.${pkgs.stdenv.hostPlatform.system}.herdr;
       settings = {
         keys = {
           prefix = "ctrl+a";

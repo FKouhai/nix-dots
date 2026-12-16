@@ -21,5 +21,23 @@
     programs.k9s = {
       enable = true;
     };
+
+    programs.kubecolor =
+      let
+        p = (import ../../terminals/kanoxo-palettes.nix).palettes.${config.theme.variant};
+      in
+      {
+        enable = true;
+        settings = {
+          theme = {
+            base = {
+              info = p.blue;
+              success = p.green;
+              warning = p.yellow;
+              danger = p.red;
+            };
+          };
+        };
+      };
   };
 }

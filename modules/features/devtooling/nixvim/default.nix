@@ -3,7 +3,6 @@
   config,
   inputs,
   pkgs,
-  osConfig,
   ...
 }:
 {
@@ -44,7 +43,7 @@
 
       kanoxo = {
         enable = true;
-        variant = "wave";
+        variant = config.theme.variant;
         transparent = true;
         terminalColors = true;
       };
