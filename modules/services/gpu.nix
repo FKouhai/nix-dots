@@ -35,14 +35,10 @@ _: {
       systemd.packages = lib.mkIf (config.host.gpuType == "amd") (with pkgs; [ lact ]);
       systemd.services.lactd.wantedBy = lib.mkIf (config.host.gpuType == "amd") [ "multi-user.target" ];
       environment.systemPackages =
-        (lib.optionals (config.host.gpuType == "amd") (
-          with pkgs;
-          [
-            lact
-            nvtopPackages.amd
-          ]
-        ))
-        ++ (lib.optionals (config.host.gpuType == "nvidia") (with pkgs; [ nvtopPackages.nvidia ]));
+        (lib.optionals (config.host.gpuType == "amd") [
+          pkgs.lact
+        ])
+        ++ [ pkgs.nvtop ];
 
       services.xserver.videoDrivers = lib.mkIf (config.host.gpuType == "nvidia") [ "nvidia" ];
     };
