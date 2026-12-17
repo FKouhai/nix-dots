@@ -12,24 +12,24 @@
   };
   config = lib.mkIf config.hypr.enable (
     let
-      add_record_player = pkgs.writeShellApplication {
-        name = "add_record_player";
+      recordPlayerSrc = "alsa_input.usb-BurrBrown_from_Texas_Instruments_USB_AUDIO_CODEC-00.analog-stereo";
+      recordPlayerLoopback = pkgs.writeShellApplication {
+        name = "record-player-loopback";
+        runtimeInputs = [
+          pkgs.coreutils
+          pkgs.gnugrep
+          pkgs.pipewire
+        ];
         text = ''
-          # Wait a moment for audio services to fully start
-          sleep 2
-          # Set PCM2900C input volume to 100%
-          pactl set-source-volume alsa_input.usb-BurrBrown_from_Texas_Instruments_USB_AUDIO_CODEC-00.pro-input-0 65536
-          # Unmute PCM2900C input
-          pactl set-source-mute alsa_input.usb-BurrBrown_from_Texas_Instruments_USB_AUDIO_CODEC-00.pro-input-0 false
-          # Set Scarlett Solo output volume to 100%
-          pactl set-sink-volume alsa_output.usb-Focusrite_Scarlett_Solo_USB_Y7RBNDQ2A68E32-00.pro-output-0 65536
-          # Unmute Scarlett Solo output
-          pactl set-sink-mute alsa_output.usb-Focusrite_Scarlett_Solo_USB_Y7RBNDQ2A68E32-00.pro-output-0 false
-          # Create loopback from PCM2900C input to Scarlett Solo output
-          pactl load-module module-loopback source=alsa_input.usb-BurrBrown_from_Texas_Instruments_USB_AUDIO_CODEC-00.pro-input-0 sink=alsa_output.usb-Focusrite_Scarlett_Solo_USB_Y7RBNDQ2A68E32-00.pro-output-0
-          echo "PCM2900C to Scarlett Solo loopback configured successfully"
+          # Wait for the record-player source to appear (boot/replug)
+          while ! pw-dump 2>/dev/null | grep -q "\"node.name\": \"${recordPlayerSrc}\""; do
+            sleep 2
+          done
+          exec pw-loopback -n record-player -C ${recordPlayerSrc}
         '';
       };
+      isKraken =
+        osConfig ? networking && osConfig.networking ? hostName && osConfig.networking.hostName == "kraken";
       hasHost = osConfig ? host && osConfig.host ? mainMonitor;
       cfg = config.desktops.hyprland;
       bar = "noctalia";
@@ -78,7 +78,6 @@
         extraConfig =
           let
             execOnce = [
-              "add_record_player"
               "hyprsunset &"
             ]
             ++ [ "wl-paste --watch cliphist store &" ];
@@ -204,6 +203,28 @@
                 inherit lib;
               })
             ];
+      };
+    }
+    // lib.optionalAttrs isKraken {
+      systemd.user.services.record-player-loopback = {
+        Unit = {
+          Description = "Record player (PCM2900C) loopback to default sink";
+          After = [
+            "pipewire.service"
+            "pipewire-pulse.service"
+            "wireplumber.service"
+          ];
+          Wants = [
+            "pipewire.service"
+            "wireplumber.service"
+          ];
+        };
+        Service = {
+          ExecStart = "${lib.getExe recordPlayerLoopback}";
+          Restart = "always";
+          RestartSec = 2;
+        };
+        Install.WantedBy = [ "default.target" ];
       };
     }
   );
