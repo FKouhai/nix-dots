@@ -11,6 +11,7 @@
       enable = true;
       settings = {
         shell = {
+          greeter_sync.auto_sync = true;
           font_family = lib.mkForce "Hack Nerd Font";
           launch_apps_as_systemd_services = true;
           corner_radius_scale = 1.0;
