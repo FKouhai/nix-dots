@@ -38,12 +38,12 @@ nh clean all -v
 
 ## Architecture
 
-The config uses the **dendritic pattern** with [flake-parts](https://github.com/hercules-ci/flake-parts) and [import-tree](https://github.com/vic/import-tree).
+The config uses the **dendritic pattern** with [import-tree](https://github.com/vic/import-tree) and a plain `recursiveUpdate` fold in `flake.nix` (no flake-parts).
 
 - `flake.nix` is a minimal wrapper; `import-tree` auto-discovers modules from three directories:
   - `modules/hosts/` — shared base (`nixosModules.common`, `hostOptions`, `envPackages`, `nixConfig`, `fishConfig`), per-host configs (`nixosModules.franktory` / `nixosModules.kraken` + `*Hardware`) and system definitions (`nixosConfigurations.*`)
   - `modules/services/` — reusable NixOS service modules (`gpu`, `greeter`, `filePicker`, `ollama`, `otel`, `prometheus`) → `flake.nixosModules.*`
-  - `modules/flake-parts/` — flake-level outputs: the `homeManagerModules.*` export walker and shared `udev` rules
+  - `modules/flake/` — flake-level outputs: the `homeManagerModules.*` export walker and shared `udev` rules
 - Host-specific data is exposed via typed NixOS options at `options.host.*` (`greeter`, `gpuType`, `mainMonitor`, `secondaryMonitor`); only Hyprland reads them via `osConfig`, every other HM module is standalone-safe
 - Shared HM feature modules live in `modules/features/`, are imported explicitly by `modules/home.nix`, and are re-exported for other flakes via `flake.homeManagerModules.*` (each bundle under `default`, sub-features beside it)
 
@@ -132,8 +132,6 @@ The config uses the **dendritic pattern** with [flake-parts](https://github.com/
 |   |   |   |   L__default.nix
 |   |   |   L__zsh
 |   |   |       L__default.nix
-|   |   |--sidra
-|   |   |   L__default.nix
 |   |   |--terminals
 |   |   |   |--default.nix
 |   |   |   |--ghostty
@@ -143,7 +141,7 @@ The config uses the **dendritic pattern** with [flake-parts](https://github.com/
 |   |   |       L__default.nix
 |   |   L__theme
 |   |       L__default.nix
-|   |--flake-parts
+|   |--flake
 |   |   |--homeManagerModules.nix
 |   |   L__udev.nix
 |   |--home.nix
@@ -200,7 +198,7 @@ Shared host modules in `modules/hosts/` and generic service modules in `modules/
 |--------|-----------------|
 | `nixosModules.common` | Timezone/locale, systemd-boot, PipeWire, blueman, fwupd, tailscale + openssh base, zsh/nh/hyprland, fonts, franky user skeleton |
 | `nixosModules.hostOptions` | The `options.host.*` definitions above |
-| `nixosModules.envPackages` | Non-nixpkgs system packages (zen-browser, helium, agenix, llm tools, wallpapers, noctalia) |
+| `nixosModules.envPackages` | Non-nixpkgs system packages (helium, agenix, llm tools, wallpapers, noctalia) |
 | `nixosModules.nixConfig` | Substituters, trusted keys, GC, experimental features |
 | `nixosModules.fishConfig` | System fish + babelfish |
 | `nixosModules.gpu` | `hardware.amdgpu` + `lact` + `nvtopPackages.amd` when `gpuType = "amd"`; `hardware.nvidia` + `nvtopPackages.nvidia` when `gpuType = "nvidia"`; `hardware.graphics` always |
@@ -235,7 +233,6 @@ All HM feature modules are exported for reuse by other flakes. Add them to `home
 | `homeManagerModules.filemanagers` | luciole (default browser + portal picker), nemo |
 | `homeManagerModules.terminals` | kitty + ghostty (static kanoxo themes) |
 | `homeManagerModules.theme` | The `theme.variant` option |
-| `homeManagerModules.sidra` | Sidra Apple Music client + kanoxo `custom-theme.json` |
 | `homeManagerModules.mpv` | mpv with kanoxo colors |
 | `homeManagerModules.gtk` | GTK base (adw-gtk3-dark), Kanagawa icons, dark scheme, Hack font (colors via Noctalia templates) |
 
@@ -265,7 +262,6 @@ Non-nixpkgs packages injected via `modules/hosts/env-packages.nix` (all resolved
 
 | Input | Package |
 |-------|---------|
-| `zen-browser` | Browser |
 | `helium` | Helium browser |
 | `agenix` | Secret management CLI |
 | `llm` | `opencode2` AI coding assistant, `herdr` |

@@ -50,7 +50,7 @@ let
   };
 
   # Fallback seed follows theme.variant via the canonical kanoxo palettes,
-  # like every other consumer (kitty/ghostty/stylix/sidra/hyprland).
+  # like every other consumer (kitty/ghostty/stylix/hyprland).
   kanoxo = import ../../../terminals/kanoxo-palettes.nix;
   kanoxoPalette = kanoxo.palettes.${config.theme.variant};
   stripHash = c: lib.removePrefix "#" c;
