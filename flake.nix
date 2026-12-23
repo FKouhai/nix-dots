@@ -40,6 +40,7 @@
     llm.url = "github:numtide/llm-agents.nix";
     trigo.url = "github:FKouhai/trigo";
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel";
+    neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -13,6 +13,9 @@
   config = lib.mkIf config.nixvim.enable {
     programs.nixvim = {
       enable = true;
+      package =
+        lib.mkForce
+          inputs.neovim-nightly-overlay.packages.${pkgs.stdenv.hostPlatform.system}.default;
       nixpkgs.useGlobalPackages = true;
       imports = [
         inputs.frostvim.nixvimModules.base
