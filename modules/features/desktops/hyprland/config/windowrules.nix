@@ -38,10 +38,5 @@
       opacity = 0.90;
       match.class = "^(vesktop)$";
     }
-    {
-      opacity = 1.0;
-      no_blur = true;
-      match.class = "^(zen-beta)$";
-    }
   ];
 }

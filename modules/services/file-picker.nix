@@ -1,5 +1,5 @@
 _: {
-  flake.nixosModules.filePicker =
+  nixosModules.filePicker =
     {
       pkgs,
       inputs,

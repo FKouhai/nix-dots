@@ -1,5 +1,5 @@
 _: {
-  flake.nixosModules.kraken =
+  nixosModules.kraken =
     {
       pkgs,
       inputs,

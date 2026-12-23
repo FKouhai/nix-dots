@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.nixosConfigurations.franktory = inputs.nixpkgs.lib.nixosSystem {
+  nixosConfigurations.franktory = inputs.nixpkgs.lib.nixosSystem {
     system = "x86_64-linux";
     specialArgs = { inherit inputs; };
     modules = [

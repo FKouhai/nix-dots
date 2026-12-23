@@ -1,5 +1,5 @@
 _: {
-  flake.nixosModules.gpu =
+  nixosModules.gpu =
     {
       config,
       pkgs,

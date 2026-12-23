@@ -1,5 +1,5 @@
 _: {
-  flake.nixosModules.prometheus =
+  nixosModules.prometheus =
     { config, ... }:
     {
       services.prometheus.exporters.node = {

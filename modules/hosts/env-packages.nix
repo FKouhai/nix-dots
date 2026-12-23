@@ -1,5 +1,5 @@
 _: {
-  flake.nixosModules.envPackages =
+  nixosModules.envPackages =
     {
       config,
       inputs,
@@ -15,7 +15,6 @@ _: {
         [
           pkgs.ghostty
           pkgs.kitty
-          inputs.zen-browser.packages.${system}.default
           inputs.agenix.packages.${system}.default
           inputs.trigo.packages.${system}.default
           inputs.aphelion.packages.${system}.default

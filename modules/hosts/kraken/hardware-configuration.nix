@@ -1,5 +1,5 @@
 _: {
-  flake.nixosModules.krakenHardware =
+  nixosModules.krakenHardware =
     {
       config,
       lib,

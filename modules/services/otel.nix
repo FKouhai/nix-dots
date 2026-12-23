@@ -1,5 +1,5 @@
 _: {
-  flake.nixosModules.otel =
+  nixosModules.otel =
     { pkgs, ... }:
     {
       services.opentelemetry-collector = {

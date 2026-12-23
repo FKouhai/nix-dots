@@ -1,5 +1,5 @@
 _: {
-  flake.nixosModules.greeter =
+  nixosModules.greeter =
     {
       config,
       lib,

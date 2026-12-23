@@ -1,5 +1,5 @@
 _: {
-  flake.nixosModules.franktoryHardware =
+  nixosModules.franktoryHardware =
     {
       config,
       lib,

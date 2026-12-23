@@ -1,5 +1,5 @@
 _: {
-  flake.nixosModules.common =
+  nixosModules.common =
     {
       pkgs,
       inputs,
