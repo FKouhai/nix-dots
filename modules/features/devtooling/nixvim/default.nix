@@ -50,6 +50,15 @@
       keymaps = [
         {
           mode = "n";
+          key = "<leader>op";
+          action.__raw = "function() ProjectPicker.open() end";
+          options = {
+            desc = "Open project (Snacks picker, restore layout)";
+            silent = true;
+          };
+        }
+        {
+          mode = "n";
           key = "<leader>nv";
           action = ":vertical new <CR>";
 
@@ -58,6 +67,18 @@
           mode = "n";
           key = "<leader>nh";
           action = ":horizontal new <CR>";
+
+        }
+        {
+          mode = "n";
+          key = "<leader>tp";
+          action = ":tabprev <CR>";
+
+        }
+        {
+          mode = "n";
+          key = "<leader>tn";
+          action = ":tabnext <CR>";
 
         }
         {
