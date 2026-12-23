@@ -47,6 +47,7 @@
         transparent = true;
         terminalColors = true;
       };
+      extraConfigLuaPost = builtins.readFile ./project-picker.lua;
       keymaps = [
         {
           mode = "n";
