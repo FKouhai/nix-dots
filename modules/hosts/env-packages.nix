@@ -19,7 +19,6 @@ _: {
           inputs.trigo.packages.${system}.default
           inputs.aphelion.packages.${system}.default
           inputs.llm.packages.${system}.opencode2
-          inputs.wallpapers.packages.${system}.default
           (inputs.helium.helium.${system} {
             enableFeatures = [
               "WaylandLinuxDrmSyncObj"
