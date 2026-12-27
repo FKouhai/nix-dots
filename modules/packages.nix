@@ -11,7 +11,6 @@ with pkgs;
   ddcutil
   eva
   fd
-  gamemode
   gh
   gpgme
   pkgs.maple-mono.NF-unhinted

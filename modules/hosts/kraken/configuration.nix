@@ -180,12 +180,16 @@ _: {
       };
       programs = {
         dconf.enable = true;
-        steam.enable = true;
+
         steam = {
           enable = true;
           gamescopeSession.enable = true;
           protontricks.enable = true;
         };
+
+        gamemode = {
+          enable = true;
+          settings.cpu.pin_cores = "no";
         };
       };
 
