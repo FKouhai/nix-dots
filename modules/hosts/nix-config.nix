@@ -39,6 +39,18 @@ _: {
         options = "--delete-older-than 3d";
       };
 
+      distributedBuilds = true;
+
+      buildMachines = [
+        {
+          hostName = "vulkan.fkouhailabs.net";
+          system = "aarch64-linux";
+          sshUser = "nixos";
+          maxJobs = 1;
+          supportedFeatures = [ "big-parallel" ];
+        }
+      ];
+
     };
   };
 }
