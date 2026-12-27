@@ -23,6 +23,13 @@
             signingkey = "~/.ssh/bw.pub";
           };
 
+          credential."https://git.fkouhailabs.net" = {
+            useHttpPath = true;
+            helper = [
+              ""
+              "!gt auth git-credential --host https://git.fkouhailabs.net"
+            ];
+          };
           commit.gpgsign = true;
           gpg.format = "ssh";
           alias = {
