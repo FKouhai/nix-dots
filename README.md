@@ -198,7 +198,7 @@ Shared host modules in `modules/hosts/` and generic service modules in `modules/
 |--------|-----------------|
 | `nixosModules.common` | Timezone/locale, systemd-boot, PipeWire, blueman, fwupd, tailscale + openssh base, zsh/nh/hyprland, fonts, franky user skeleton |
 | `nixosModules.hostOptions` | The `options.host.*` definitions above |
-| `nixosModules.envPackages` | Non-nixpkgs system packages (helium, agenix, llm tools, wallpapers, noctalia) |
+| `nixosModules.envPackages` | Non-nixpkgs system packages (helium, agenix, llm tools, noctalia) |
 | `nixosModules.nixConfig` | Substituters, trusted keys, GC, experimental features |
 | `nixosModules.fishConfig` | System fish + babelfish |
 | `nixosModules.gpu` | `hardware.amdgpu` + `lact` + `nvtopPackages.amd` when `gpuType = "amd"`; `hardware.nvidia` + `nvtopPackages.nvidia` when `gpuType = "nvidia"`; `hardware.graphics` always |
