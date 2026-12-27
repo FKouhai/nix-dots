@@ -19,6 +19,7 @@
     inputs.nixvim.homeModules.nixvim
   ];
   fonts.fontconfig.enable = true;
+  services.gnome-keyring.enable = true;
 
   age = {
     identityPaths = [ "/home/franky/.ssh/age" ];

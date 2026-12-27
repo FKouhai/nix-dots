@@ -183,7 +183,7 @@ _: {
         steam.enable = true;
       };
 
-      security.pam.services.gdm.enableGnomeKeyring = true;
+      security.pam.services.login.enableGnomeKeyring = true;
 
       users.users.franky = {
         extraGroups = [

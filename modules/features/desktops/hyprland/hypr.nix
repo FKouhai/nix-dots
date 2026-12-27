@@ -65,7 +65,6 @@
 
       home.file.".config/hypr/icc/GS27QA.icm".source = ./assets/GS27QA.icm;
       dbus.packages = [
-        # pkgs.gcr
         pkgs.gnome-settings-daemon
         pkgs.libsecret
       ];
