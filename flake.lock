@@ -256,24 +256,6 @@
         "type": "github"
       }
     },
-    "flake-utils_2": {
-      "inputs": {
-        "systems": "systems_4"
-      },
-      "locked": {
-        "lastModified": 1731533236,
-        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "type": "github"
-      }
-    },
     "frostvim": {
       "inputs": {
         "flake-parts": "flake-parts",
@@ -288,11 +270,11 @@
         "pre-commit-hooks": "pre-commit-hooks"
       },
       "locked": {
-        "lastModified": 1798059658,
-        "narHash": "sha256-+dubaeDvJTU+YMWm1nDQdEXx71JHcgmcknquvRwheGU=",
+        "lastModified": 1798291494,
+        "narHash": "sha256-oObY9ujU/Vc4qopo9xhQf1j9m9cEEzpIz0/M5K9+pu4=",
         "owner": "FKouhai",
         "repo": "frostvim",
-        "rev": "b61aa70c5ac3c9afd0350c0bec8db9be702c135d",
+        "rev": "8249ca2f7cc00999a4e126ee92bdeff907702541",
         "type": "github"
       },
       "original": {
@@ -366,11 +348,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797356039,
-        "narHash": "sha256-tcArSCHE3NXz85mRaWILY3H+Pffw3aNqSVeQSX7RCD4=",
+        "lastModified": 1798291359,
+        "narHash": "sha256-galekXZ5DqiCqojeDw+g+U7n2793hzTyPeMm387XxFM=",
         "owner": "FKouhai",
         "repo": "kanoxo-colorscheme",
-        "rev": "b46f0491900725c8032e7b4eb4994ea6e6c5da2a",
+        "rev": "414b0f89650bd8b81800b0782da906b912364905",
         "type": "github"
       },
       "original": {
@@ -386,11 +368,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797356039,
-        "narHash": "sha256-tcArSCHE3NXz85mRaWILY3H+Pffw3aNqSVeQSX7RCD4=",
+        "lastModified": 1798295048,
+        "narHash": "sha256-qhLTrM5Np03JcEsYZbXJTHt+xJhYSEYL9eDLQEgJi4I=",
         "owner": "FKouhai",
         "repo": "kanoxo-colorscheme",
-        "rev": "b46f0491900725c8032e7b4eb4994ea6e6c5da2a",
+        "rev": "0d8e6dab8a0291493cf144ac35ae87a13b5e7a40",
         "type": "github"
       },
       "original": {
@@ -777,21 +759,6 @@
         "type": "github"
       }
     },
-    "systems_4": {
-      "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "default",
-        "type": "github"
-      }
-    },
     "trigo": {
       "inputs": {
         "nixpkgs": [
@@ -814,17 +781,16 @@
     },
     "wallpapers": {
       "inputs": {
-        "flake-utils": "flake-utils_2",
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1781783572,
-        "narHash": "sha256-Glj8Qx6S4zoGG7BCMFCmL3a9Zw5qSZRFJc1rY8G6cV0=",
+        "lastModified": 1798309099,
+        "narHash": "sha256-kQbujAQk7mp/tXl7Wsm821HKrnviEeEqOy+6KHOIzPc=",
         "owner": "FKouhai",
         "repo": "Kanagawa-wallpapers",
-        "rev": "7bc4d5a13092fde44aefd2924326012e0d150c2a",
+        "rev": "b859143133bdaabd054d123b0f7205b4e467ca6f",
         "type": "github"
       },
       "original": {
