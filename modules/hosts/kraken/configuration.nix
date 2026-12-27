@@ -181,6 +181,10 @@ _: {
       programs = {
         dconf.enable = true;
         steam.enable = true;
+        steam = {
+          enable = true;
+          gamescopeSession.enable = true;
+        };
       };
 
       security.pam.services.login.enableGnomeKeyring = true;
