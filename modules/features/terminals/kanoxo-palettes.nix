@@ -1,5 +1,5 @@
 # Canonical kanoxo palettes for terminal themes.
-# Mirrors ~/sw/kanoxo-colorscheme/lua/kanoxo/palette.lua (HEAD e60e88d).
+# Mirrors https://github.com/FKouhai/kanoxo-colorscheme/blob/main/lua/kanoxo/palette.lua
 # `termColors` mirrors the `terminal` table in lua/kanoxo/spec.lua
 # (index 0-15) so kitty/ghostty stay in sync with Neovim's terminal colors.
 {
@@ -15,6 +15,8 @@
       fg = "#dcd7ba";
       fg_dim = "#c8c4a0";
       fg_dark = "#76718d";
+      comment = "#8e89a6";
+      operator = "#9f9bb3";
       red = "#e5486a";
       orange = "#e89060";
       yellow = "#d9a656";
@@ -43,6 +45,8 @@
       fg = "#cac8c0";
       fg_dim = "#b8b4ac";
       fg_dark = "#7c6c6c";
+      comment = "#8c7d7d";
+      operator = "#948888";
       red = "#c07070";
       orange = "#c08a5e";
       yellow = "#c4a882";
