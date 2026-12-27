@@ -74,16 +74,8 @@ _: {
             cachyKernel = pkgs.cachyosKernels.linuxPackages-cachyos-latest.kernel;
           in
           [
-            # nixpkgs' r8125 used to install r8125.ko without a kmodigest sidecar
-            # (r8125.ko.cer), which recent kernels' aggregateModules step expects
-            # for every external module and failed with:
-            #   cat: kernel/drivers/net/ethernet/realtek/r8125.ko.cer: No such file or directory
-            # Upstream now installs via standard modules_install with
-            # kernelModuleMakeFlags' cmd_sign=kmodigest, so the SIGN step already
-            # emits r8125.ko.cer and no override is needed.
             (pkgs.linuxPackagesFor cachyKernel).r8125
           ];
-        # r8169 incorrectly binds to the RTL8125 2.5GbE NIC; r8125 is the proper driver
         blacklistedKernelModules = [ "r8169" ];
         kernelModules = [ "r8125" ];
         kernelParams = [
