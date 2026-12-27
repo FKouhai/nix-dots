@@ -41,7 +41,7 @@ with pkgs;
   ripgrep
   sesh
   statix
-  tea
+  gitea-cli
   telegram-desktop
   tldr
   upower
