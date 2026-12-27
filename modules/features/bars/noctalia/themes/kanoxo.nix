@@ -4,7 +4,7 @@
   ...
 }:
 let
-  # Mirrors modules/features/terminals/kanoxo-palettes.nix (HEAD e60e88d)
+  # Derives from modules/features/terminals/kanoxo-palettes.nix
   # mapped to Noctalia palette JSON v2
   # (https://docs.noctalia.dev/noctalia/theming/palette/).
   # Terminal ANSI slots follow kitty/ghostty: normal white = fg_dim,
@@ -58,56 +58,16 @@ let
     terminal = mkTerminal p;
   };
 
-  wave = {
-    bg = "#1c1c24";
-    bg_sel = "#2a2740";
-    border = "#3f3b5c";
-    fg = "#dcd7ba";
-    fg_dim = "#c8c4a0";
-    fg_dark = "#76718d";
-    red = "#e5486a";
-    yellow = "#d9a656";
-    green = "#5cc070";
-    teal = "#3fd0c9";
-    blue = "#80aaff";
-    purple = "#b08cf0";
-    red_br = "#f06080";
-    green_br = "#72d888";
-    yellow_br = "#e8bc6a";
-    blue_br = "#9abcff";
-    purple_br = "#c49cf8";
-    teal_br = "#5fe0d8";
-    white = "#dcd7ba";
-    black = "#101014";
-  };
-
-  dragon = {
-    bg = "#181616";
-    bg_sel = "#2d2a2a";
-    border = "#453b3b";
-    fg = "#cac8c0";
-    fg_dim = "#b8b4ac";
-    fg_dark = "#7c6c6c";
-    red = "#c07070";
-    yellow = "#c4a882";
-    green = "#8aaa8a";
-    teal = "#6f9a8d";
-    blue = "#8aa3b8";
-    purple = "#9c8ec2";
-    red_br = "#d48888";
-    green_br = "#a3bfa3";
-    yellow_br = "#d8bc98";
-    blue_br = "#a3b8cc";
-    purple_br = "#b3a6d4";
-    teal_br = "#8ab5a8";
-    white = "#cac8c0";
-    black = "#0e0c0c";
-  };
+  kanoxoPalettes = import ../../../terminals/kanoxo-palettes.nix;
+  wave = kanoxoPalettes.palettes.wave;
+  dragon = kanoxoPalettes.palettes.dragon;
 in
 {
-  options.bars.noctalia.themes.kanoxo.enable = lib.mkEnableOption "kanoxo static palettes for noctalia" // {
-    default = true;
-  };
+  options.bars.noctalia.themes.kanoxo.enable =
+    lib.mkEnableOption "kanoxo static palettes for noctalia"
+    // {
+      default = true;
+    };
 
   config = lib.mkIf (config.bars.noctalia.enable && config.bars.noctalia.themes.kanoxo.enable) {
     programs.noctalia.customPalettes = {
